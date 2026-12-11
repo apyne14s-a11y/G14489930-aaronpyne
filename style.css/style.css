@@ -1,0 +1,910 @@
+/* =====================================================
+WE ARE LEGENDS
+LONDON CITY GUIDE
+Complete Website Styling
+Designed for the existing index.html structure
+===================================================== */
+
+
+/* =====================================================
+1. GLOBAL RESET & VARIABLES
+===================================================== */
+
+:root {
+    --primary: #1769aa;
+    --primary-dark: #104c80;
+    --primary-light: #e8f3ff;
+    --accent: #49a6e9;
+    --background: #f5f9ff;
+    --white: #ffffff;
+    --text: #26384b;
+    --muted: #66788a;
+    --border: #e1eaf3;
+    --shadow: 0 8px 25px rgba(30, 83, 130, 0.09);
+    --shadow-hover: 0 14px 32px rgba(30, 83, 130, 0.16);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background-color: var(--background);
+
+    background-image:
+        linear-gradient(rgba(245, 249, 255, 0.87),
+            rgba(245, 249, 255, 0.87)),
+        url("../images/skyline.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+
+
+
+/* =====================================================
+2. WEBSITE HEADER
+===================================================== */
+
+header {
+    background: linear-gradient(120deg,
+            #14558d,
+            #1976bd,
+            #268bd0);
+
+    color: var(--white);
+    text-align: center;
+    padding: 48px 20px 42px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative background details */
+
+header::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    top: -160px;
+    left: -70px;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    bottom: -170px;
+    right: -60px;
+}
+
+header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    font-size: 17px;
+    color: #e7f3ff;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =====================================================
+3. NAVIGATION BAR
+===================================================== */
+
+nav {
+    background: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    padding: 17px 20px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 650;
+    padding: 7px 3px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =====================================================
+4. MAIN WEBSITE LAYOUT
+===================================================== */
+
+main {
+    width: 90%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 0 20px;
+}
+
+section {
+    margin-bottom: 75px;
+    scroll-margin-top: 95px;
+}
+
+section>h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    color: var(--primary-dark);
+    font-weight: 750;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+section>h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    border-radius: 5px;
+    background: var(--accent);
+    margin-top: 10px;
+}
+
+section>p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+5. HOMEPAGE / WELCOME SECTION
+===================================================== */
+
+#home {
+    min-height: 290px;
+
+    background:
+        radial-gradient(circle at 85% 15%,
+            rgba(255, 255, 255, 0.17),
+            transparent 35%),
+        linear-gradient(120deg,
+            #15568f,
+            #258bd0);
+
+    border-radius: 20px;
+    padding: 65px 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+#home h2 {
+    color: white;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    margin-bottom: 15px;
+    padding: 0;
+}
+
+#home h2::after {
+    display: none;
+}
+
+#home p {
+    color: #edf7ff;
+    font-size: 18px;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+6. PLACES SECTION
+===================================================== */
+
+#places {
+    padding-top: 15px;
+}
+
+/* Search bar container */
+
+.search-container {
+    max-width: 650px;
+    margin: 25px auto 20px;
+}
+
+#placeSearch {
+    width: 100%;
+    padding: 16px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: white;
+    color: var(--text);
+
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+
+    transition: all 0.3s ease;
+}
+
+#placeSearch:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(73, 166, 233, 0.13);
+}
+
+#placeSearch::placeholder {
+    color: #9aabba;
+}
+
+
+/* =====================================================
+7. FILTER BUTTONS
+===================================================== */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.filter-btn {
+    background: white;
+    color: var(--primary);
+
+    border: 1px solid #cbdff1;
+    border-radius: 30px;
+
+    padding: 11px 22px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+
+    box-shadow: 0 4px 12px rgba(23, 105, 170, 0.2);
+}
+
+
+/* =====================================================
+8. CATEGORY LAYOUT
+Applies to sightseeing, wildlife and food
+===================================================== */
+
+.category {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+    margin: 35px 0 45px;
+    align-items: stretch;
+}
+
+.category h3 {
+    grid-column: 1 / -1;
+
+    font-size: 21px;
+    font-weight: 750;
+
+    color: var(--primary-dark);
+
+    padding: 0 0 12px;
+    border-bottom: 2px solid var(--border);
+
+    text-transform: capitalize;
+}
+
+
+/* =====================================================
+9. ATTRACTION & FOOD CARDS
+Targets your existing .place class
+===================================================== */
+
+.place {
+    background: white;
+
+    border: 1px solid rgba(220, 232, 244, 0.9);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.place:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #b8d8f3;
+}
+
+
+/* =====================================================
+10. IMAGE PRESENTATION
+===================================================== */
+
+.place img {
+    width: 100%;
+    height: 220px;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+.place:hover img {
+    transform: scale(1.045);
+}
+
+/* Keep images inside their cards */
+
+.place {
+    isolation: isolate;
+}
+
+.place img {
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+11. CARD TITLES
+===================================================== */
+
+.place h4 {
+    color: var(--primary-dark);
+
+    font-size: 19px;
+    font-weight: 750;
+
+    padding: 17px 19px 3px;
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+12. CARD DESCRIPTIONS
+===================================================== */
+
+.place p {
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    padding: 5px 19px 20px;
+
+    margin: 0;
+    flex-grow: 1;
+}
+
+
+/* =====================================================
+13. SEARCH RESULTS MESSAGE
+===================================================== */
+
+#noResults {
+    text-align: center;
+
+    color: var(--primary-dark);
+    background: var(--primary-light);
+
+    padding: 20px;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    margin: 20px 0;
+}
+
+
+/* =====================================================
+14. FOOD & RESTAURANTS SECTION
+===================================================== */
+
+#food {
+    padding-top: 15px;
+}
+
+#food .category {
+    margin-top: 30px;
+}
+
+#food .place img {
+    height: 225px;
+}
+
+
+/* =====================================================
+15. CONTACT SECTION
+===================================================== */
+
+#contact {
+    background: white;
+
+    padding: 40px;
+    border-radius: 18px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+}
+
+#contact h2 {
+    margin-bottom: 15px;
+}
+
+#contact p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* =====================================================
+16. FOOTER
+===================================================== */
+
+footer {
+    background: linear-gradient(120deg,
+            #104c80,
+            #1769aa);
+
+    color: white;
+    text-align: center;
+
+    padding: 30px 20px;
+
+    margin-top: 55px;
+}
+
+footer p {
+    color: #e5f2ff;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+}
+
+
+/* =====================================================
+17. GENERAL INTERACTIONS
+===================================================== */
+
+button {
+    font-family: inherit;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+::selection {
+    background: #b9dcfa;
+    color: #104c80;
+}
+
+
+/* =====================================================
+18. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    main {
+        width: 92%;
+    }
+
+    .category {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .place img {
+        height: 210px;
+    }
+
+    nav {
+        gap: 28px;
+    }
+}
+
+
+/* =====================================================
+19. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 35px 15px;
+    }
+
+    header h1 {
+        font-size: 31px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        gap: 0;
+        justify-content: space-around;
+        padding: 14px 8px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    main {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    section {
+        margin-bottom: 50px;
+    }
+
+    section>h2 {
+        font-size: 26px;
+    }
+
+    #home {
+        min-height: 260px;
+        padding: 35px 25px;
+        border-radius: 15px;
+    }
+
+    #home h2 {
+        font-size: 29px;
+    }
+
+    #home p {
+        font-size: 15px;
+    }
+
+    .search-container {
+        margin-top: 20px;
+    }
+
+    .filter-buttons {
+        gap: 9px;
+    }
+
+    .filter-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .category {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 25px 0 35px;
+    }
+
+    .category h3 {
+        font-size: 19px;
+    }
+
+    .place {
+        border-radius: 14px;
+    }
+
+    .place img {
+        height: 230px;
+    }
+
+    .place h4 {
+        font-size: 18px;
+    }
+
+    .place p {
+        font-size: 14px;
+    }
+
+    #contact {
+        padding: 27px 22px;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+}
+
+
+/* =====================================================
+20. SMALL PHONE ADJUSTMENTS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    nav a {
+        font-size: 12px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .filter-btn {
+        padding: 9px 12px;
+    }
+
+    .place img {
+        height: 200px;
+    }
+
+}
+
+/* Contact email styling */
+
+#contact a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+#contact a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ==========================================
+CLICKABLE DESTINATION CARDS
+========================================== */
+
+.place {
+    cursor: pointer;
+}
+
+/* Modal background */
+
+.destination-modal {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(10, 30, 50, 0.78);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 2000;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+/* Show modal */
+
+.destination-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal content */
+
+.modal-content {
+    background: white;
+
+    width: 100%;
+    max-width: 650px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    border-radius: 20px;
+
+    position: relative;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    transform: translateY(25px);
+    transition: transform 0.3s ease;
+}
+
+.destination-modal.show .modal-content {
+    transform: translateY(0);
+}
+
+/* Large destination photograph */
+
+.modal-image {
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* Modal text */
+
+.modal-text {
+    padding: 28px 30px 32px;
+}
+
+.modal-title {
+    color: var(--primary-dark);
+
+    font-size: 27px;
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.modal-description {
+    color: var(--muted);
+
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Close button */
+
+.modal-close {
+    position: absolute;
+
+    top: 14px;
+    right: 15px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+    color: var(--primary-dark);
+
+    font-size: 27px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.modal-close:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Prevent background scrolling */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Mobile modal adjustments */
+
+@media (max-width: 600px) {
+
+    .destination-modal {
+        padding: 14px;
+    }
+
+    .modal-content {
+        border-radius: 16px;
+        max-height: 88vh;
+    }
+
+    .modal-image {
+        height: 230px;
+    }
+
+    .modal-text {
+        padding: 22px;
+    }
+
+    .modal-title {
+        font-size: 23px;
+    }
+
+    .modal-description {
+        font-size: 14px;
+    }
+
+}
